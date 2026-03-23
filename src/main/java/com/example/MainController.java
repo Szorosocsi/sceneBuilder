@@ -1,6 +1,8 @@
 package com.example;
 
 
+import java.util.ArrayList;
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.TableColumn;
@@ -9,6 +11,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 
+@RequestMapping("/employees")
 public class MainController {
 
     @FXML
@@ -48,19 +51,18 @@ public class MainController {
         this.nameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
         this.cityCol.setCellValueFactory(new PropertyValueFactory<>("city"));
         this.salaryCol.setCellValueFactory(new PropertyValueFactory<>("salary"));
-        
 
-        this.empTable.getItems().add(
-            new Employee(1, "John Doe", "New York", 50000));
-        this.empTable.getItems().add(
-            new Employee(2, "Jane Smith", "Los Angeles", 60000));
-        this.empTable.getItems().add(
-            new Employee(3, "Alice Johnson", "Chicago", 55000));
-        this.empTable.getItems().add(
-            new Employee(4, "Bob Brown", "Houston", 45000));
-    
-    }
-    
+
+        ArrayList<Employee> employees = new ArrayList<>();
+        employees.add(new Employee(1, "John Doe", "New York", 50000));
+        employees.add(new Employee(2, "Jane Smith", "Los Angeles", 60000));
+        employees.add(new Employee(3, "Alice Johnson", "Chicago", 55000));
+        employees.add(new Employee(4, "Bob Brown", "Houston", 45000));
+        
+        
+        this.empTable.getItems().addAll(employees);
+        
+    }    
     @FXML
     void onClickAddButton(ActionEvent event) {
         System.out.println("Hozzáadás...");
